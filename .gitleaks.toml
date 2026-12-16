@@ -1,8 +1,8 @@
 # Gitleaks configuration for Asterism.
-# Add documented allowances only for known non-secret test fixtures.
 title = "Asterism gitleaks config"
 
-[allowlist]
-description = "Documented non-secret allowances"
-regexes = []
-paths = []
+# Keep the built-in rules. Without this a custom config has no rules and detects nothing.
+[extend]
+useDefault = true
+
+# For a known non-secret test fixture, add a documented [[allowlists]] block here.
