@@ -22,5 +22,3 @@ This folder contains the working documentation for Asterism. Start with the deve
 ## Releases
 
 - [v0.1 release checklist](releases/v0.1.md)
-- [v0.2 release notes](releases/v0.2.md)
-- [v0.4 release notes](releases/v0.4.md)
