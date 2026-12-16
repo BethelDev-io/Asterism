@@ -3,6 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "license": "MIT",
+  "scripts": {
+    "build": "node --check eslint.mjs",
+    "test": "vitest run --passWithNoTests"
+  },
   "files": [
     "tsconfig.base.json",
     "eslint.mjs"
