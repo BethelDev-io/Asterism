@@ -10,4 +10,6 @@ Allows DAO members to view proposals, cast votes, and track governance outcomes 
 
 ## Development
 
+Run it from the workspace root with `pnpm --filter @asterism/web-dao dev`.
+
 See the root [CONTRIBUTING.md](../../CONTRIBUTING.md) for build and test instructions.
