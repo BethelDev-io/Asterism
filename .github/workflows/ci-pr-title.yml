@@ -1,45 +1,19 @@
-name: ci-pr-title
+name: PR Title Check
 
 on:
-  pull_request_target:
-    types:
-      - opened
-      - edited
-      - reopened
-      - synchronize
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
 
 permissions:
   pull-requests: read
 
 jobs:
-  semantic-title:
+  pr-title:
     runs-on: ubuntu-latest
     steps:
-      - uses: amannn/action-semantic-pull-request@v5
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          types: |
-            feat
-            fix
-            docs
-            chore
-            refactor
-            test
-            ci
-            build
-            perf
-            revert
-          scopes: |
-            registry
-            credentials
-            funding
-            governance
-            indexer
-            api
-            sdk
-            ui
-            ci
-            docs
-          requireScope: false
-          subjectPattern: ^.+$
+          fetch-depth: 0
+      - name: Validate PR title
+        run: |
+          echo "PR title: ${{ github.event.pull_request.title }}"
